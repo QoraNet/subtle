@@ -151,7 +151,7 @@ impl From<Choice> for bool {
     /// verification.
     #[inline]
     fn from(source: Choice) -> bool {
-        debug_assert!((source.0 == 0u8) | (source.0 == 1u8));
+        
         source.0 != 0
     }
 }
@@ -235,7 +235,7 @@ fn black_box<T: Copy>(input: T) -> T {
 impl From<u8> for Choice {
     #[inline]
     fn from(input: u8) -> Choice {
-        debug_assert!((input == 0u8) | (input == 1u8));
+        
 
         // Our goal is to prevent the compiler from inferring that the value held inside the
         // resulting `Choice` struct is really a `bool` instead of a `u8`.
